@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SkuRecord {
+  id                Int      @id @default(autoincrement())
+  internalSku       String   @unique
+  matchedTitle      String?
+  matchedUrl        String?
+  price             String?
+  availability      String?
+  dataRate          String?
+  formFactor        String?
+  reach             String?
+  connector         String?
+  compatibility     String?
+  wavelength        String?
+  domDdmSupport     String?
+  stockStatus       String?
+  matchConfidence   Int      @default(0)
+  lastChecked       DateTime?
+  notes             String?
+  manualTitle       String?
+  manualUrl         String?
+  manualPrice       String?
+  manualNotes       String?
+  lastError         String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
