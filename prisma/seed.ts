@@ -1,6 +1,4 @@
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from '../lib/prisma';
 
 const SKUS = [
   'QSFP28-LR4','QSFP28-LR4-I','QSFPDD-LR4','QSFP28-CWDM4','SFPP-TUNE-80',

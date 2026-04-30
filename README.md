@@ -29,20 +29,24 @@ Internal web app to track FS.com pricing/details for 10 internal SKUs.
    ```bash
    npx playwright install chromium
    ```
-3. Create DB and client:
+3. Copy env file:
+   ```bash
+   cp .env.example .env
+   ```
+4. Create DB and client:
    ```bash
    npm run db:generate
    npm run db:migrate
    ```
-4. Seed SKUs:
+5. Seed SKUs:
    ```bash
    npm run db:seed
    ```
-5. Run app:
+6. Run app:
    ```bash
    npm run dev
    ```
-6. Open http://localhost:3000
+7. Open http://localhost:3000
 
 ## Notes on crawling boundaries
 - Scraper only targets publicly accessible FS.com pages.
@@ -53,3 +57,8 @@ Internal web app to track FS.com pricing/details for 10 internal SKUs.
 ```bash
 npm run refresh
 ```
+
+
+## Database path consistency
+- The app and seed script both normalize `DATABASE_URL` to `file:<project>/prisma/dev.db` when unset or left as `file:./dev.db`.
+- Keep `.env` aligned with `.env.example` so Prisma CLI, seed, and runtime all use the same SQLite file.
