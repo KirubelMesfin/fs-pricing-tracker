@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 
+export const dynamic = 'force-dynamic';
+
 async function refreshOne(id: number) {
   'use server';
   await fetch(`${process.env.NEXT_PUBLIC_BASE_URL ?? 'http://localhost:3000'}/api/sku/${id}/refresh`, { method: 'POST' });
@@ -15,6 +17,7 @@ async function refreshAll() {
 
 export default async function Dashboard() {
   const rows = await prisma.skuRecord.findMany({ orderBy: { internalSku: 'asc' } });
+  const loadedCount = rows.length;
 
   return (
     <main className="space-y-4">
@@ -26,6 +29,10 @@ export default async function Dashboard() {
         </div>
       </div>
       <div className="overflow-x-auto rounded border bg-white">
+        <div className="border-b bg-slate-50 px-3 py-2 text-sm text-slate-700">
+          Loaded SKU records: <span className="font-semibold">{loadedCount}</span>
+          {loadedCount === 0 ? ' (no records found — run migrate + seed)' : ''}
+        </div>
         <table className="min-w-full text-sm">
           <thead className="bg-slate-100 text-left">
             <tr>{['Internal SKU','FS matched product title','FS product URL','FS price','Availability','Data rate','Form factor','Reach','Connector','Compatibility','Last checked','Match confidence','Notes','Actions'].map(h => <th key={h} className="px-3 py-2">{h}</th>)}</tr>

@@ -13,6 +13,14 @@ async function main() {
       update: {}
     });
   }
+
+  const seededCount = await prisma.skuRecord.count();
+  console.log(`Seed complete. Loaded ${seededCount} SKU records.`);
 }
 
-main().finally(async () => prisma.$disconnect());
+main()
+  .catch((error) => {
+    console.error('Seed failed:', error);
+    process.exitCode = 1;
+  })
+  .finally(async () => prisma.$disconnect());

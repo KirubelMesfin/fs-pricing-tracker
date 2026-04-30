@@ -5,7 +5,7 @@ const globalForPrisma = globalThis as unknown as { prisma: PrismaClient | undefi
 
 function getDatabaseUrl() {
   const configured = process.env.DATABASE_URL;
-  if (!configured || configured === 'file:./dev.db') {
+  if (!configured || configured === 'file:./dev.db' || configured === 'file:./prisma/dev.db') {
     return `file:${path.join(process.cwd(), 'prisma', 'dev.db')}`;
   }
 
